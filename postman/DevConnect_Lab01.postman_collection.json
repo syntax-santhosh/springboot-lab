@@ -1,0 +1,229 @@
+{
+  "info": {
+    "name": "DevConnect Lab 01 API (Group C)",
+    "description": "End-to-end verification collection for Developer and Project modules.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        },
+        {
+          "name": "API Status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Create Developer 1",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Santhosh Kumar\",\n  \"email\": \"santhosh@devconnect.io\",\n  \"phoneNumber\": \"+91-9876543210\",\n  \"bio\": \"Backend engineer focusing on Spring Boot\",\n  \"city\": \"Bengaluru\",\n  \"yearsOfExperience\": 2.5,\n  \"githubUrl\": \"https://github.com/syntax-santhosh\",\n  \"linkedInUrl\": \"https://linkedin.com/in/santhosh\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "Create Developer 2",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Anala Charan\",\n  \"email\": \"charan@devconnect.io\",\n  \"phoneNumber\": \"+91-9123456780\",\n  \"bio\": \"Full-stack developer\",\n  \"city\": \"Hyderabad\",\n  \"yearsOfExperience\": 3.0,\n  \"skills\": [\"Java\", \"React\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "Create Developer Duplicate Conflict (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate\",\n  \"email\": \"santhosh@devconnect.io\",\n  \"phoneNumber\": \"+91-9000000001\",\n  \"bio\": \"Duplicate email check\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "List All Developers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "Get Developer By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/1"
+          }
+        },
+        {
+          "name": "Get Unknown Developer (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/99999"
+          }
+        },
+        {
+          "name": "Search Developers By Matching Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/search?skill=java"
+          }
+        },
+        {
+          "name": "Search Developers By Nonmatching Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/search?skill=haskell"
+          }
+        },
+        {
+          "name": "Full Update Developer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Santhosh K.\",\n  \"email\": \"santhosh@devconnect.io\",\n  \"phoneNumber\": \"+91-9876543210\",\n  \"bio\": \"Senior Spring Boot engineer\",\n  \"city\": \"Chennai\",\n  \"yearsOfExperience\": 3.5,\n  \"githubUrl\": \"https://github.com/syntax-santhosh\",\n  \"linkedInUrl\": null,\n  \"skills\": [\"Java\", \"Docker\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers/1"
+          }
+        },
+        {
+          "name": "Partial Update Developer (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Updated bio via PATCH\",\n  \"city\": null\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect Lab API\",\n  \"projectDescription\": \"Spring Boot REST API with JPA and DTOs\",\n  \"ownerId\": 1,\n  \"gitHubUrl\": \"https://github.com/syntax-santhosh/springboot-lab\",\n  \"skills\": [\"REST API\", \"JPA\"],\n  \"techStack\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"],\n  \"members\": [\n    { \"developerId\": 2, \"role\": \"ADMIN\" }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "Create Project Duplicate Title Conflict (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"devconnect lab api\",\n  \"projectDescription\": \"Duplicate title test\",\n  \"ownerId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "List All Projects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "Get Project By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/1"
+          }
+        },
+        {
+          "name": "Get Unknown Project (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/99999"
+          }
+        },
+        {
+          "name": "Search Projects By Matching Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/search?skill=postgresql"
+          }
+        },
+        {
+          "name": "Search Projects By Nonmatching Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/search?skill=rust"
+          }
+        },
+        {
+          "name": "Get Projects By Developer ID (Owner/Member)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/developer/2"
+          }
+        },
+        {
+          "name": "Full Update Project (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect Lab API v2\",\n  \"projectDescription\": \"Updated via PUT\",\n  \"ownerId\": 1,\n  \"gitHubUrl\": \"https://github.com/syntax-santhosh/springboot-lab\",\n  \"skills\": [\"REST\", \"DTO\"],\n  \"techStack\": [\"Java\", \"PostgreSQL\"],\n  \"members\": [\n    { \"developerId\": 2, \"role\": \"MENTOR\" }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/1"
+          }
+        },
+        {
+          "name": "Partial Update Project (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectDescription\": \"Partially updated via PATCH\",\n  \"gitHubUrl\": null\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/1"
+          }
+        }
+      ]
+    }
+  ]
+}
